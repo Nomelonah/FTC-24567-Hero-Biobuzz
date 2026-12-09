@@ -1,0 +1,41 @@
+/**
+ * Top-level build file for ftc_app project.
+ *
+ * It is extraordinarily rare that you will ever need to edit this file.
+ */
+
+buildscript {
+    repositories {
+        maven { url 'https://maven.aliyun.com/repository/google' }
+        maven { url 'https://maven.aliyun.com/repository/central' }
+        maven { url 'https://maven.aliyun.com/repository/gradle-plugin' }
+        mavenCentral()
+        google()
+    }
+}
+
+plugins {
+    // Note for FTC Teams: Do not modify this yourself.
+    id 'com.android.application' version '8.13.2' apply false
+    id 'com.android.library' version '8.13.2' apply false
+}
+
+// This is now required because aapt2 has to be downloaded from the
+// google() repository beginning with version 3.2 of the Android Gradle Plugin
+def localBuildRoot = new File(System.getProperty('user.home'),
+        "Library/Caches/FTC-Gradle/${rootProject.name}-${Integer.toHexString(rootDir.absolutePath.hashCode())}")
+
+allprojects {
+    layout.buildDirectory.set(new File(localBuildRoot, project == rootProject ? 'root' : project.name))
+    repositories {
+        mavenCentral()
+        google()
+//        maven {
+//            url = "https://mymaven.bylazar.com/releases"
+//        }
+    }
+}
+
+repositories {
+    mavenCentral()
+}
