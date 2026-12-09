@@ -1,6 +1,7 @@
 # FTC-24567-Hero-Biobuzz
 
 FTC 24567 队的 BIOBUZZ 机器人 Android Studio 工程。比赛程序位于 [TeamCode 的 minnie 包](TeamCode/src/main/java/org/firstinspires/ftc/teamcode/minnie)。
+本程序基于场地坐标制作AutoAim，无视觉识别
 
 | 目录 | 内容 |
 | --- | --- |
